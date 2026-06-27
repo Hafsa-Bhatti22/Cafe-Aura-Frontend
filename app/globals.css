@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FDFBF7;
+  --foreground: #1A0F0A;
+  --card-bg: rgba(255, 255, 255, 0.3);
+  --border-color: rgba(26, 15, 10, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: #0E0A07;
+  --foreground: #FDFBF7;
+  --card-bg: rgba(26, 15, 10, 0.4);
+  --border-color: rgba(253, 251, 247, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-cream: var(--background);
+  --color-espresso: var(--foreground);
+  --color-latte: #E6D5C3;
+  --color-accent-gold: #C5A880;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Premium Morphing SVG Micro-Interactions */
+.sun-beams {
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease;
+  transform-origin: center;
+}
+
+.dark .sun-beams {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.5);
+}
+
+.theme-shape {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+.dark .theme-shape {
+  transform: rotate(-15deg);
+}
+
+/* Page Load Animation Presets */
+@keyframes editorialReveal {
+  from { opacity: 0; transform: translateY(24px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.fade-up-load {
+  animation: editorialReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+.delay-1 { animation-delay: 150ms; }
+.delay-2 { animation-delay: 300ms; }
