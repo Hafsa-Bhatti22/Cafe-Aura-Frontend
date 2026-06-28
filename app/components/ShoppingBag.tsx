@@ -29,8 +29,7 @@ export default function ShoppingBag() {
         } else {
           updatedCart = [...prev, { ...item, quantity: 1 }]
         }
-        
-        // 🛠️ FIXED: Wrapped inside a setTimeout to decouple the state scheduling and clear the error
+    
         const totalCount = updatedCart.reduce((sum, i) => sum + i.quantity, 0)
         setTimeout(() => {
           window.dispatchEvent(new CustomEvent('update-bag-count', { detail: totalCount }))
@@ -53,7 +52,6 @@ export default function ShoppingBag() {
     setCart(prev => {
       const updatedCart = prev.filter(item => item.id !== id)
       
-      // 🛠️ FIXED: Wrapped inside a setTimeout to decouple state tracking safely
       const totalCount = updatedCart.reduce((sum, i) => sum + i.quantity, 0)
       setTimeout(() => {
         window.dispatchEvent(new CustomEvent('update-bag-count', { detail: totalCount }))
@@ -66,7 +64,6 @@ export default function ShoppingBag() {
   const handleProceedToCheckout = () => {
     setCheckoutSuccess(true)
     setCart([])
-    // 🛠️ FIXED: Scheduled the checkout clearing action to execute cleanly
     setTimeout(() => {
       window.dispatchEvent(new CustomEvent('update-bag-count', { detail: 0 }))
     }, 0)
@@ -86,7 +83,7 @@ export default function ShoppingBag() {
         }`} 
       />
 
-      <div className={`fixed top-0 right-0 h-full w-full sm:w-[400px] bg-cream z-50 shadow-2xl border-l border-espresso/10 p-6 flex flex-col justify-between transition-transform duration-500 ease-in-out text-espresso ${
+      <div className={`fixed top-0 right-0 h-full w-full sm:w-100 bg-cream z-50 shadow-2xl border-l border-espresso/10 p-6 flex flex-col justify-between transition-transform duration-500 ease-in-out text-espresso ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       }`}>
         
@@ -105,7 +102,7 @@ export default function ShoppingBag() {
             <div className="py-24 text-center space-y-4 fade-up-load">
               <span className="text-5xl block text-accent-gold animate-bounce">☕</span>
               <h3 className="font-serif text-2xl tracking-wide font-medium">Your order has been placed!</h3>
-              <div className="h-[1px] w-8 bg-accent-gold mx-auto my-2" />
+              <div className="h-px w-8 bg-accent-gold mx-auto my-2" />
               <p className="font-sans text-[11px] text-stone-500 uppercase tracking-[0.2em] max-w-xs mx-auto leading-relaxed">
                 Our roasting extraction lab is compounding your artisan batch now. Prepare your cup.
               </p>

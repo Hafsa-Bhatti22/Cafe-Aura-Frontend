@@ -16,7 +16,7 @@ export default function ReservationForm() {
   return (
     <section id="reserve" className="bg-cream text-espresso py-20 md:py-32 border-t border-espresso/10 px-6 sm:px-12 lg:px-24 relative overflow-hidden">
       {/* ⬆️ ANCHOR ID SET HERE */}
-      <div className="absolute top-0 right-1/3 w-[1px] h-full bg-espresso/[0.02] hidden lg:block" />
+      <div className="absolute top-0 right-1/3 w-px h-full bg-espresso/2 hidden lg:block" />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
         
@@ -32,7 +32,7 @@ export default function ReservationForm() {
           <p className="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
             Whether booking a leather lounge berth or an immersive slow-bar tasting counter, your ritual is prepared with intention.
           </p>
-          <div className="h-[1px] w-12 bg-accent-gold" />
+          <div className="h-px w-12 bg-accent-gold" />
           <div className="space-y-6 text-xs font-sans tracking-wide">
             <div>
               <p className="uppercase tracking-[0.2em] text-[9px] font-bold text-accent-gold mb-1">Direct Lines</p>
@@ -43,14 +43,14 @@ export default function ReservationForm() {
 
         {/* Right Input Card with Success Notification Switch */}
         <div className="lg:col-span-8 bg-[#FDFBF7] border border-espresso/10 p-6 sm:p-12 shadow-[0_10px_40px_rgba(26,15,10,0.03)] relative overflow-hidden group">
-          <div className="absolute top-0 left-0 w-full h-[3px] bg-espresso group-hover:bg-accent-gold transition-colors duration-500" />
+          <div className="absolute top-0 left-0 w-full h-0.75 bg-espresso group-hover:bg-accent-gold transition-colors duration-500" />
           
           {submitted ? (
             /* ✨ ELEGANT frontend success BANNER REVEAL */
             <div className="py-20 text-center space-y-4 fade-up-load">
               <span className="text-5xl block text-accent-gold animate-bounce">✦</span>
               <h3 className="font-serif text-2xl tracking-wide font-medium text-espresso">Your reservation is booked!</h3>
-              <div className="h-[1px] w-8 bg-accent-gold mx-auto my-2" />
+              <div className="h-px w-8 bg-accent-gold mx-auto my-2" />
               <p className="font-sans text-[11px] text-stone-500 uppercase tracking-[0.2em] max-w-sm mx-auto leading-relaxed">
                 Thank you, <span className="text-espresso font-bold">{formData.name}</span>. A digital verification card has been securely routed to <span className="text-espresso font-semibold">{formData.email}</span>. We look forward to hosting you.
               </p>

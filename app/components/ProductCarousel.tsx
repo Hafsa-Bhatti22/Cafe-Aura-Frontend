@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import Image from 'next/image' // 🛠️ FIXED: Imported the required next/image component for local assets
+import Image from 'next/image' 
 
 const CAROUSEL_PRODUCTS = [
   {
@@ -10,7 +10,6 @@ const CAROUSEL_PRODUCTS = [
     tag: 'Limited Release',
     price: '$32.00',
     stat: 'Notes: Jasmine & Bergamot',
-    // 📁 FIXED: Points directly to your local public/images folder asset paths
     imgSrc: '/images/single origin origin box.jpg' 
   },
   {
@@ -96,7 +95,7 @@ export default function ProductCarousel() {
           {CAROUSEL_PRODUCTS.map((product) => (
             <div 
               key={product.id}
-              className="min-w-[80%] sm:min-w-[45%] lg:min-w-[31%] snap-start group flex flex-col justify-between aspect-[3/4] p-8 border border-espresso/5 shadow-lg relative overflow-hidden transition-all duration-500 hover:-translate-y-1 bg-espresso"
+              className="min-w-[80%] sm:min-w-[45%] lg:min-w-[31%] snap-start group flex flex-col justify-between aspect-3/4 p-8 border border-espresso/5 shadow-lg relative overflow-hidden transition-all duration-500 hover:-translate-y-1 bg-espresso"
             >
               {/* 🛠️ NEW: Premium Next.js background image alignment wrapper layer */}
               <div className="absolute inset-0 z-0">
@@ -105,14 +104,14 @@ export default function ProductCarousel() {
                   alt={product.title}
                   fill
                   sizes="(max-w-7xl) 100vw, 33vw"
-                  className="object-cover opacity-40 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700 ease-out grayscale-[20%] group-hover:grayscale-0"
+                  className="object-cover opacity-40 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700 ease-out grayscale-20 group-hover:grayscale-0"
                 />
                 {/* Dark gradient mapping to make sure white overlay texts remain legible */}
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/40 to-black/20 pointer-events-none" />
+                <div className="absolute inset-0 bg-linear-to-t from-espresso via-espresso/40 to-black/20 pointer-events-none" />
               </div>
 
               {/* Geometric Grid Texture Background Overlay */}
-              <div className="absolute inset-0 opacity-[0.02] bg-[radial-gradient(#FDFBF7_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none z-10" />
+              <div className="absolute inset-0 opacity-[0.02] bg-[radial-gradient(#FDFBF7_1px,transparent_1px)] bg-size-[16px_16px] pointer-events-none z-10" />
               
               {/* Product Top Metadata Banner */}
               <div className="relative z-20 flex items-start justify-between gap-4">

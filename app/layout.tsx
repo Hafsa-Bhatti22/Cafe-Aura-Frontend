@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import ShoppingBag from "./components/ShoppingBag"; // ⬅️ 1. ADD THIS IMPORT LINE HERE
+import ShoppingBag from "./components/ShoppingBag"; 
 
 export const metadata: Metadata = {
   title: "Café Aura | Aesthetic Artisan Coffee",
@@ -18,9 +18,9 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body className="antialiased bg-[#FDFBF7] text-[#1A0F0A] min-h-screen flex flex-col justify-between">
         <Navbar />
-        <ShoppingBag /> {/* ⬅️ 2. MOUNT THE COMPONENT HERE */}
+        <ShoppingBag /> 
         
-        <div className="pt-24 flex-grow w-full">
+        <div className="pt-24 grow w-full">
           {children}
         </div>
         

@@ -41,8 +41,8 @@ export default function OurStory() {
   return (
     <section id="story" className="bg-cream text-espresso py-20 md:py-32 px-6 sm:px-12 lg:px-24 border-t border-espresso/5 relative overflow-hidden">
       {/* Decorative vertical background architectural layout lines */}
-      <div className="absolute top-0 left-1/4 w-[1px] h-full bg-espresso/[0.02] hidden lg:block" />
-      <div className="absolute top-0 left-3/4 w-[1px] h-full bg-espresso/[0.02] hidden lg:block" />
+      <div className="absolute top-0 left-1/4 w-px h-full bg-espresso/2 hidden lg:block" />
+      <div className="absolute top-0 left-3/4 w-px h-full bg-espresso/2 hidden lg:block" />
 
       <div className="max-w-7xl mx-auto space-y-16">
         
@@ -58,7 +58,7 @@ export default function OurStory() {
             >
               {chap.tag}
               {activeChapter.id === chap.id && (
-                <span className="absolute bottom-[-5px] left-0 w-full h-[1.5px] bg-accent-gold" />
+                <span className="absolute -bottom-1.25 left-0 w-full h-[1.5px] bg-accent-gold" />
               )}
             </button>
           ))}
@@ -69,14 +69,14 @@ export default function OurStory() {
           
           {/* Left Column: Dark Graphic Visual Canvas */}
           <div className="lg:col-span-6 order-2 lg:order-1 space-y-4">
-            <div className="relative w-full aspect-[4/5] bg-gradient-to-br from-espresso via-[#251610] to-espresso shadow-2xl p-8 sm:p-12 flex flex-col justify-between overflow-hidden border border-espresso/10 transition-all duration-700">
+            <div className="relative w-full aspect-4/5 bg-linear-to-br from-espresso via-[#251610] to-espresso shadow-2xl p-8 sm:p-12 flex flex-col justify-between overflow-hidden border border-espresso/10 transition-all duration-700">
               {/* Fine geometric grid overlay */}
-              <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#FDFBF7_1px,transparent_1px),linear-gradient(to_bottom,#FDFBF7_1px,transparent_1px)] [background-size:24px_24px]" />
+            <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#FDFBF7_1px,transparent_1px),linear-gradient(to_bottom,#FDFBF7_1px,transparent_1px)] bg-size-[24px_24px]" />
               
               <div className="relative z-10 flex justify-between items-start">
                 <div>
                   <span className="font-serif text-[10px] tracking-[0.4em] text-accent-gold uppercase block mb-2">Est. 2026</span>
-                  <div className="h-[1px] w-8 bg-accent-gold" />
+                  <div className="h-px w-8 bg-accent-gold" />
                 </div>
                 <span className="font-mono text-[32px] text-cream/5 font-bold tracking-tighter uppercase select-none">
                   {activeChapter.id}
@@ -119,7 +119,7 @@ export default function OurStory() {
               </h2>
             </div>
 
-            <div className="h-[1px] w-12 bg-accent-gold mx-auto lg:mx-0" />
+            <div className="h-px w-12 bg-accent-gold mx-auto lg:mx-0" />
 
             {/* Story Paragraph text fields */}
             <div className="space-y-6 font-sans text-xs sm:text-sm text-stone-600 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal transition-all duration-500">

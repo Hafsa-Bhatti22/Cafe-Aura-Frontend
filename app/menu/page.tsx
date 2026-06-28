@@ -38,20 +38,22 @@ const MENU_ITEMS = [
     image: '/images/Velvet Flat White.jpg',
     description: 'Ristretto shots paired with tightly micro-foamed milk to create a velvety texture that highlights deep dark chocolate flavor profiles.',
   },
+ // Look for Item ID 5 around line 43 and update the image line:
   {
     id: 5,
     name: 'Smoked Sea Salt Croissant',
     category: 'Pastry',
     price: '$6.00',
-    image: '/images/Smoked Sea Salt Croissant.jpg',
+    image: '/images/smoked-sea-salt-croissant.jpg', 
     description: 'Flaky 81-layer French pastry laminated with grass-fed butter, lightly torched and dusted with hand-harvested flaky smoked sea salt.',
   },
+
     {
     id: 6,
     name: 'Cardamom Espresso Tonic',
     category: 'Espresso',
     price: '$8.00',
-    image: '/images/Cardamom Espresso Tonic.jpg', // 🛠️ FIXED: Updated to matching web-safe file path
+    image: '/images/Cardamom Espresso Tonic.jpg', 
     description: 'Chilled artisanal tonic water combined with cold espresso, crushed cardamom pods, and a fresh expression of orange peel essence.',
   },
 
@@ -76,7 +78,7 @@ export default function MenuPage() {
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">
             Our Offerings
           </h1>
-          <div className="h-[1px] w-12 bg-accent-gold mx-auto my-4" />
+          <div className="h-px w-12 bg-accent-gold mx-auto my-4" />
           <p className="font-sans text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed uppercase tracking-wider">
             A carefully curated selection of single-origin extracts, architectural bakes, and botanical infusions.
           </p>
@@ -94,7 +96,7 @@ export default function MenuPage() {
             >
               {category}
               {activeCategory === category && (
-                <span className="absolute bottom-[-5px] left-0 w-full h-[1.5px] bg-accent-gold" />
+                <span className="absolute -bottom-1.25 left-0 w-full h-[1.5px] bg-accent-gold" />
               )}
             </button>
           ))}
@@ -104,19 +106,18 @@ export default function MenuPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16 pt-8 fade-up-load delay-2">
           {filteredItems.map((item) => (
             <div 
-              key={item.id} 
-              // ☕ FIXED: Added a premium light-brown latte tint to the base card container
-              className="group flex flex-col justify-between border border-espresso/5 bg-[#E6D5C3]/40 dark:bg-white/5 p-5 transition-all duration-500 shadow-sm hover:shadow-[0_20px_50px_rgba(26,15,10,0.08)] hover:bg-[#E6D5C3]/70"
+              key={item.id}
+              className="group flex flex-col justify-between border border-espresso/5 bg-latte/40 dark:bg-white/5 p-5 transition-all duration-500 shadow-sm hover:shadow-[0_20px_50px_rgba(26,15,10,0.08)] hover:bg-latte/70"
             >
               <div className="space-y-4">
                 {/* Aspect-Ratio Locked Image Box Container */}
-                <div className="overflow-hidden relative aspect-[4/3] w-full border border-espresso/5 shadow-xs bg-espresso/5">
+                <div className="overflow-hidden relative aspect-4/3 w-full border border-espresso/5 shadow-xs bg-espresso/5">
                   <Image 
                     src={item.image} 
                     alt={item.name}
                     fill
                     sizes="(max-w-7xl) 33vw, 100vw"
-                    className="object-cover grayscale-[10%] transition-transform duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
+                    className="object-cover grayscale-10 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
                     priority={item.id <= 3} 
                   />
                   <div className="absolute inset-0 bg-espresso/5 mix-blend-multiply opacity-100 group-hover:opacity-0 transition-opacity duration-500" />

@@ -10,7 +10,6 @@ const LOCATIONS = [
     phone: '+1 (555) 234-AURA',
     hours: 'Mon — Sun: 7am — 6pm',
     coordinates: 'lat: 40.7128, lng: -74.0060',
-    // FIXED: Uses complete, static Tailwind CSS v4 class utility tokens
     mapAccent: 'bg-gradient-to-br from-[#1A0F0A] to-[#2D1B14]'
   },
   {
@@ -20,7 +19,6 @@ const LOCATIONS = [
     phone: '+1 (555) 897-AURA',
     hours: 'Thu — Sun: 8am — 8pm',
     coordinates: 'lat: 40.7484, lng: -73.9857',
-    // FIXED: Uses complete, static Tailwind CSS v4 class utility tokens
     mapAccent: 'bg-gradient-to-br from-[#2A1E17] to-[#3A2A20]'
   }
 ]
@@ -40,7 +38,7 @@ export default function ContactPage() {
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">
             Find Our Spaces
           </h1>
-          <div className="h-[1px] w-12 bg-accent-gold mx-auto my-4" />
+          <div className="h-px w-12 bg-accent-gold mx-auto my-4" />
           <p className="font-sans text-xs sm:text-sm text-stone-500 leading-relaxed uppercase tracking-wider">
             Explore our architectural brewing environments and small-batch roasting headquarters.
           </p>
@@ -64,7 +62,7 @@ export default function ContactPage() {
                   }`}
                 >
                   {/* Selected Indicator Bar */}
-                  <span className={`absolute top-0 left-0 w-[4px] h-full bg-accent-gold transition-transform duration-300 ${
+                  <span className={`absolute top-0 left-0 w-1 h-full bg-accent-gold transition-transform duration-300 ${
                     isSelected ? 'scale-y-100' : 'scale-y-0 group-hover:scale-y-50'
                   }`} />
                   
@@ -97,12 +95,12 @@ export default function ContactPage() {
           {/* Right Column: Abstract Minimalist CSS Map Projection Anchor */}
           <div className="lg:col-span-7 flex items-center justify-center">
             {/* FIXED: Uses clean string concatenation for flawless Tailwind v4 compiler mapping */}
-            <div className={`w-full aspect-[4/3] p-10 border border-espresso/15 shadow-2xl relative overflow-hidden transition-all duration-700 flex flex-col justify-between text-cream ${activeVenue.mapAccent}`}>
+            <div className={`w-full aspect-4/3 p-10 border border-espresso/15 shadow-2xl relative overflow-hidden transition-all duration-700 flex flex-col justify-between text-cream ${activeVenue.mapAccent}`}>
               
               {/* Fine Map Coordinate Crosshair Lines */}
-              <div className="absolute top-1/3 left-0 w-full h-[1px] bg-cream/10 border-dashed border-t" />
-              <div className="absolute top-0 left-2/3 w-[1px] h-full bg-cream/10 border-dashed border-l" />
-              <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#FDFBF7_1px,transparent_1px),linear-gradient(to_bottom,#FDFBF7_1px,transparent_1px)] [background-size:20px_20px]" />
+              <div className="absolute top-1/3 left-0 w-full h-px bg-cream/10 border-dashed border-t" />
+              <div className="absolute top-0 left-2/3 w-px h-full bg-cream/10 border-dashed border-l" />
+              <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#FDFBF7_1px,transparent_1px),linear-gradient(to_bottom,#FDFBF7_1px,transparent_1px)] bg-size-[20px_20px]" />
 
               {/* Dynamic Coordinate Blueprint Tag */}
               <div className="relative z-10 flex justify-between items-center text-[9px] font-mono tracking-widest text-latte uppercase">
